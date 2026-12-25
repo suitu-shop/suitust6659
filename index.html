@@ -148,7 +148,10 @@ form.addEventListener('submit', async e => {
   button.disabled = true;
   say('Відправляємо…', '#23262b');
   try {
-    const res = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify({ name, phone, price: PRICE }) });
+    const res = await fetch(ENDPOINT, {
+  method: 'POST',
+  body: JSON.stringify({ name, phone, price: PRICE })
+});
     if (!(await res.json()).ok) throw new Error();
     form.reset();
     say('Дякуємо! Заявку прийнято, ми зв’яжемося з вами.', '#127a36');
