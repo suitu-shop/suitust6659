@@ -96,6 +96,13 @@ footer a{color:#fff}
 
 <section class="gray" id="order"><div class="w"><h2 style="text-align:center">Оформіть замовлення</h2>
 <form id="form" novalidate>
+<iframe name="order_frame" id="order_frame"
+style="display:none"></iframe>
+
+<label>Ім’я
+<input type="text" name="name">
+</label>
+
 <label>Ім’я<input type="text" name="name" autocomplete="name" maxlength="60" required></label>
 <label>Номер телефону<input type="tel" name="phone" autocomplete="tel" placeholder="+380 XX XXX XX XX" required></label>
 <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
