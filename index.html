@@ -142,7 +142,7 @@ form.addEventListener('submit', async e => {
   const name = form.elements['name'].value.trim();
   let phone = form.phone.value.replace(/[\s()\-]/g, '');
   if (name.length < 2) return say('Вкажіть ім’я (щонайменше 2 літери).', '#b00020');
-  if (!/^(\+?380|0)[3-9]\d{8}$/.test(phone)) return say('Перевірте номер. Приклад: +380 67 123 45 67', '#b00020');
+  if (!/^(\+?380|0)[3-9]\d{8}$/.test(phone)) return say('Перевірте номер. Приклад: +380671234567', '#b00020');
   phone = '+380' + phone.slice(-9);
   if (!ENDPOINT) return say('Онлайн-приймання заявок ще не підключене, тому заявку НЕ відправлено. Зв’яжіться з нами за контактами внизу сторінки.', '#a34700');
   button.disabled = true;
