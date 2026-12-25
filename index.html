@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="uk">
 <head>
@@ -146,7 +147,6 @@ section{padding:52px 0}
 <div class="w">
 <h2 style="text-align:center">Оформіть замовлення</h2>
 
-<!-- Прихований iframe для відправлення форми -->
 <iframe
 name="order_frame"
 id="order_frame"
@@ -172,8 +172,6 @@ novalidate>
 </label>
 
 <input type="hidden" name="price" value="1499">
-
-<!-- Приховане поле проти автоматичного спаму -->
 <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
 
 <button class="btn" type="submit">ОФОРМИТИ ЗАМОВЛЕННЯ</button>
@@ -247,7 +245,6 @@ const $ = selector => document.querySelector(selector);
 const form = $('#form');
 const msg = $('#msg');
 const button = form.querySelector('button');
-const orderFrame = $('#order_frame');
 
 $('#price').textContent = PRICE.toLocaleString('uk-UA');
 
@@ -261,10 +258,6 @@ function say(text, color) {
 
 // Отримання відповіді від Google Apps Script
 window.addEventListener('message', function(event) {
-
-  // Приймаємо повідомлення тільки від нашого iframe
-  if (event.source !== orderFrame.contentWindow) return;
-
   let data = event.data;
 
   try {
@@ -275,6 +268,7 @@ window.addEventListener('message', function(event) {
   }
 
   if (!data || data.type !== 'suitust6659') return;
+  if (!waitingForResponse) return;
 
   clearTimeout(orderTimer);
   waitingForResponse = false;
@@ -294,11 +288,9 @@ form.addEventListener('submit', function(e) {
   e.preventDefault();
 
   if (waitingForResponse) return;
-
   if (form.elements['site'].value) return;
 
   const name = form.elements['name'].value.trim();
-
   let phone = form.elements['phone'].value.replace(/[\s()\-]/g, '');
 
   if (name.length < 2) {
@@ -311,7 +303,6 @@ form.addEventListener('submit', function(e) {
     return;
   }
 
-  // Приводимо номер до формату +380XXXXXXXXX
   phone = '+380' + phone.slice(-9);
 
   form.elements['phone'].value = phone;
@@ -327,7 +318,6 @@ form.addEventListener('submit', function(e) {
 
   say('Відправляємо замовлення…', '#23262b');
 
-  // Якщо сервер не відповість, не показуємо неправдивий успіх
   orderTimer = setTimeout(function() {
     waitingForResponse = false;
     button.disabled = false;
@@ -335,7 +325,6 @@ form.addEventListener('submit', function(e) {
     say('Не отримали підтвердження від сервера. Перевірте таблицю перед повторною заявкою.', '#b00020');
   }, 20000);
 
-  // Відправляємо форму в прихований iframe
   HTMLFormElement.prototype.submit.call(form);
 });
 
