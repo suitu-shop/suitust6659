@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SUITU ST-6659 Plus — бездротовий автопилосос</title>
 <meta name="description" content="Компактний бездротовий пилосос для авто SUITU ST-6659 Plus з насадками та USB-C. Замовлення по Україні.">
+
 <style>
 :root{--o:#ff6a00;--k:#090a0c;--g:#23262b;--l:#f3f4f5}
 *{box-sizing:border-box;margin:0}
@@ -15,11 +16,13 @@ h1{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:850;letter-spacing:-.02em}
 h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:28px}
 .w{width:min(1140px,92%);margin:auto}
 section{padding:72px 0}
-.dark{background:var(--k);color:#fff}.gray{background:var(--l)}
+.dark{background:var(--k);color:#fff}
+.gray{background:var(--l)}
 header{position:sticky;top:0;z-index:5;background:var(--k);color:#fff;padding:12px 0}
 header .w{display:flex;justify-content:space-between;align-items:center}
 .btn{display:inline-block;background:var(--o);color:#090a0c;font:800 1rem system-ui;padding:16px 30px;border:0;border-radius:10px;text-decoration:none;cursor:pointer;transition:.2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #ff6a0055}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
 header .btn{padding:8px 18px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .lead{font-size:1.2rem;margin:20px 0 28px;opacity:.85}
@@ -38,7 +41,7 @@ form{max-width:480px;margin:auto;display:grid;gap:12px}
 input[type=text],input[type=tel]{width:100%;font:inherit;padding:15px;border:2px solid #cfd3d8;border-radius:10px}
 input:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--o);outline-offset:2px}
 .hp{position:absolute;left:-9999px}
-#msg{font-weight:700}
+#msg{font-weight:700;min-height:1.5em}
 details{border-bottom:1px solid #d5d8dc;padding:16px 0}
 summary{cursor:pointer;font-weight:700}
 details p{margin-top:10px}
@@ -47,138 +50,316 @@ footer a{color:#fff}
 .bar{display:none}
 .js .fade{opacity:0;transform:translateY(18px);transition:.6s}
 .js .fade.on{opacity:1;transform:none}
-@media(max-width:760px){.two{grid-template-columns:1fr;gap:28px}section{padding:52px 0}
-.bar{display:block;position:fixed;left:12px;right:12px;bottom:12px;text-align:center;z-index:6}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){
+.two{grid-template-columns:1fr;gap:28px}
+section{padding:52px 0}
+.bar{display:block;position:fixed;left:12px;right:12px;bottom:12px;text-align:center;z-index:6}
+}
+@media(prefers-reduced-motion:reduce){
+*{transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
+
 <body>
-<header><div class="w"><b>SUITU ST-6659 Plus</b><a class="btn" href="#order">Замовити</a></div></header>
+
+<header>
+<div class="w">
+<b>SUITU ST-6659 Plus</b>
+<a class="btn" href="#order">Замовити</a>
+</div>
+</header>
+
 <main>
-<section class="dark"><div class="w two">
+
+<section class="dark">
+<div class="w two">
 <div>
 <h1>Чистий автомобіль без зайвих зусиль!</h1>
 <p class="lead">SUITU ST-6659 Plus — компактний бездротовий пилосос, який допоможе прибрати пил, крихти та бруд навіть у важкодоступних місцях.</p>
 <a class="btn" href="#order">ЗАМОВИТИ ЗАРАЗ</a>
 <ul class="specs">
-<li>Потужність: 100 Вт</li><li>Заявлене всмоктування: до 16 000 Па</li><li>Акумулятор: 6000 мА·год</li><li>Заряджання: USB-C</li><li>До 40 хв роботи за заявою виробника</li>
+<li>Потужність: 100 Вт</li>
+<li>Заявлене всмоктування: до 16 000 Па</li>
+<li>Акумулятор: 6000 мА·год</li>
+<li>Заряджання: USB-C</li>
+<li>До 40 хв роботи за заявою виробника</li>
 </ul>
 </div>
 <img class="pic" src="images/hero.jpg" width="720" height="480" alt="Пилосос SUITU ST-6659 Plus з насадками та кабелем">
-</div></section>
+</div>
+</section>
 
-<section class="gray"><div class="w"><h2>Зручний там, де він потрібен</h2><div class="cards">
+<section class="gray">
+<div class="w">
+<h2>Зручний там, де він потрібен</h2>
+<div class="cards">
 <div class="card fade"><i>🔋</i><h3>Без дротів</h3><p>Ніяких заплутаних кабелів під час прибирання.</p></div>
 <div class="card fade"><i>🚗</i><h3>Компактний</h3><p>Зручно зберігати в автомобілі.</p></div>
 <div class="card fade"><i>💨</i><h3>Режим видування</h3><p>Виганяє пил із важкодоступних місць.</p></div>
 <div class="card fade"><i>🧰</i><h3>Насадки</h3><p>Для різних поверхонь і щілин.</p></div>
 <div class="card fade"><i>🔌</i><h3>USB-C</h3><p>Зручне заряджання.</p></div>
-</div></div></section>
+</div>
+</div>
+</section>
 
-<section class="dark uses"><div class="w"><h2>Один пристрій — багато можливостей</h2><img class="pic" src="images/modes.jpg" width="800" height="800" alt="Всмоктування, видування, надування та відкачування повітря" loading="lazy" style="max-width:640px;margin:0 auto 28px"><div class="cards">
+<section class="dark uses">
+<div class="w">
+<h2>Один пристрій — багато можливостей</h2>
+<img class="pic" src="images/modes.jpg" width="800" height="800" alt="Всмоктування, видування, надування та відкачування повітря" loading="lazy" style="max-width:640px;margin:0 auto 28px">
+<div class="cards">
 <div class="card fade"><i>💺</i><h3>Сидіння та салон</h3><p>Крихти, пісок і пил після щоденних поїздок.</p></div>
 <div class="card fade"><i>🔍</i><h3>Щілини</h3><p>Між сидіннями, біля консолі та в інших вузьких місцях.</p></div>
 <div class="card fade"><i>🌬️</i><h3>Видування пилу</h3><p>З дефлекторів і стиків, звідки його важко витягнути.</p></div>
 <div class="card fade"><i>🏠</i><h3>Дрібні справи вдома</h3><p>Клавіатура, полиці чи диван, якщо для цього підходить насадка з комплекту.</p></div>
-</div></div></section>
+</div>
+</div>
+</section>
 
-<section><div class="w two">
+<section>
+<div class="w two">
 <img class="pic" src="images/kit.jpg" width="800" height="800" alt="Характеристики та насадки SUITU ST-6659 Plus" loading="lazy">
-<div><h2>Комплектація</h2><ul class="check">
-<li>Пилосос SUITU ST-6659 Plus</li><li>Насадки</li><li>Кабель заряджання</li><li>Інші аксесуари — відповідно до фактичної комплектації</li>
-</ul><p class="lead">Точний склад комплекту уточніть під час підтвердження замовлення.</p><a class="btn" href="#order">ЗАМОВИТИ ЗАРАЗ</a></div>
-</div></section>
+<div>
+<h2>Комплектація</h2>
+<ul class="check">
+<li>Пилосос SUITU ST-6659 Plus</li>
+<li>Насадки</li>
+<li>Кабель заряджання</li>
+<li>Інші аксесуари — відповідно до фактичної комплектації</li>
+</ul>
+<p class="lead">Точний склад комплекту уточніть під час підтвердження замовлення.</p>
+<a class="btn" href="#order">ЗАМОВИТИ ЗАРАЗ</a>
+</div>
+</div>
+</section>
 
-<section class="dark"><div class="w offer"><h2>SUITU ST-6659 Plus</h2>
+<section class="dark">
+<div class="w offer">
+<h2>SUITU ST-6659 Plus</h2>
 <p class="price"><span id="price">1 499</span> грн</p>
 <p class="lead">Залиште заявку — ми зв’яжемося з вами для підтвердження замовлення.</p>
-<a class="btn" href="#order">КУПИТИ ЗАРАЗ</a></div></section>
+<a class="btn" href="#order">КУПИТИ ЗАРАЗ</a>
+</div>
+</section>
 
-<section class="gray" id="order"><div class="w"><h2 style="text-align:center">Оформіть замовлення</h2>
-<form id="form" novalidate>
-<iframe name="order_frame" id="order_frame"
-style="display:none"></iframe>
+<section class="gray" id="order">
+<div class="w">
+<h2 style="text-align:center">Оформіть замовлення</h2>
 
-<label>Ім’я
-<input type="text" name="name">
+<!-- Прихований iframe для відправлення форми -->
+<iframe
+name="order_frame"
+id="order_frame"
+style="display:none"
+title="Відправлення замовлення">
+</iframe>
+
+<form
+id="form"
+method="POST"
+action="https://script.google.com/macros/s/AKfycbxUBu9OU2Dmjfejj6wadjXfbiZFStWojDbUzVmRA6rWAzbauA81ZkUXPRVsj-vK9bSu/exec"
+target="order_frame"
+novalidate>
+
+<label>
+Ім’я
+<input type="text" name="name" autocomplete="name" maxlength="60" required>
 </label>
 
-<label>Ім’я<input type="text" name="name" autocomplete="name" maxlength="60" required></label>
-<label>Номер телефону<input type="tel" name="phone" autocomplete="tel" placeholder="+380 XX XXX XX XX" required></label>
+<label>
+Номер телефону
+<input type="tel" name="phone" autocomplete="tel" placeholder="+380 XX XXX XX XX" required>
+</label>
+
+<input type="hidden" name="price" value="1499">
+
+<!-- Приховане поле проти автоматичного спаму -->
 <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="btn">ОФОРМИТИ ЗАМОВЛЕННЯ</button>
-<p id="msg" role="status"></p>
-<small>Надсилаючи форму, ви погоджуєтеся з <a href="#privacy">політикою конфіденційності</a> та <a href="#offer">офертою</a>.</small>
-</form></div></section>
 
-<section><div class="w"><h2>Відгуки покупців</h2>
+<button class="btn" type="submit">ОФОРМИТИ ЗАМОВЛЕННЯ</button>
+
+<p id="msg" role="status" aria-live="polite"></p>
+
+<small>
+Надсилаючи форму, ви погоджуєтеся з
+<a href="#privacy">політикою конфіденційності</a>
+та <a href="#offer">офертою</a>.
+</small>
+</form>
+</div>
+</section>
+
+<section>
+<div class="w">
+<h2>Відгуки покупців</h2>
 <p class="lead">Демонстраційний блок: тут з’являться справжні відгуки та фото покупців.</p>
-<div class="cards"><div class="card">📷 Місце для фото та відгуку</div><div class="card">📷 Місце для фото та відгуку</div><div class="card">📷 Місце для фото та відгуку</div></div></div></section>
+<div class="cards">
+<div class="card">📷 Місце для фото та відгуку</div>
+<div class="card">📷 Місце для фото та відгуку</div>
+<div class="card">📷 Місце для фото та відгуку</div>
+</div>
+</div>
+</section>
 
-<section class="gray"><div class="w"><h2>Часті запитання</h2>
+<section class="gray">
+<div class="w">
+<h2>Часті запитання</h2>
 <details><summary>Чи працює пилосос без дроту?</summary><p>Так, він живиться від вбудованого акумулятора.</p></details>
 <details><summary>Як заряджати пристрій?</summary><p>Через роз’єм USB-C.</p></details>
 <details><summary>Скільки часу він працює?</summary><p>Виробник заявляє до 40 хвилин. Фактичний час залежить від режиму та стану акумулятора.</p></details>
 <details><summary>Чи можна використовувати його вдома?</summary><p>Так, для дрібного сухого прибирання, якщо насадка підходить до поверхні.</p></details>
 <details><summary>Що входить у комплект?</summary><p>Пилосос, насадки та кабель заряджання. Інші аксесуари уточніть у менеджера.</p></details>
 <details><summary>Як оформити замовлення?</summary><p>Заповніть форму, а ми зателефонуємо для підтвердження.</p></details>
-</div></section>
+</div>
+</section>
+
 </main>
-<footer><div class="w">
+
+<footer>
+<div class="w">
 <h3>Контакти</h3>
 <p>Телефон: [+380 XX XXX XX XX]<br>Email: [shop@example.com]<br>Графік: [дні та години]</p>
-<details><summary>Доставка та оплата</summary><p>Доставка по Україні: [перевізник, строки, вартість]. Оплата: [накладений платіж / оплата на рахунок]. Умови підтверджуються до відправлення.</p></details>
-<details id="privacy"><summary>Політика конфіденційності</summary><p>Володілець персональних даних: [ПІБ ФОП, РНОКПП, адреса]. Ми збираємо ім’я та телефон лише для зв’язку, оформлення й доставки замовлення. Дані зберігаються [строк] у [сервіс, напр. Google Sheets] та передаються тільки залученим для виконання замовлення службам. Ви маєте права, передбачені Законом України «Про захист персональних даних», зокрема на доступ, виправлення та видалення даних: [email].</p></details>
-<details id="offer"><summary>Публічна оферта</summary><p>Продавець: [ПІБ ФОП, РНОКПП, адреса, телефон, email] пропонує придбати SUITU ST-6659 Plus за ціною, вказаною на сайті на момент замовлення. Договір укладається після підтвердження замовлення покупцем. Вартість доставки повідомляється під час підтвердження. Гарантія: [умови або «не надається продавцем»]. Обмін і повернення товару здійснюються у порядку та строки, визначені Законом України «Про захист прав споживачів», зокрема протягом 14 днів за дотримання встановлених законом умов. Права покупця щодо товару з недоліками зберігаються.</p></details>
-</div></footer>
-<a class="btn bar" href="#order">Замовити</a>
-<script>
-// НАЛАШТУВАННЯ: ціна та адреса приймання заявок
-const PRICE = 1499;
-const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxUBu9OU2Dmjfejj6wadjXfbiZFStWojDbUzVmRA6rWAzbauA81ZkUXPRVsj-vK9bSu/exec'; // URL вашого Google Apps Script (.../exec)
 
-const $ = s => document.querySelector(s);
+<details>
+<summary>Доставка та оплата</summary>
+<p>Доставка по Україні: [перевізник, строки, вартість]. Оплата: [накладений платіж / оплата на рахунок]. Умови підтверджуються до відправлення.</p>
+</details>
+
+<details id="privacy">
+<summary>Політика конфіденційності</summary>
+<p>Володілець персональних даних: [ПІБ ФОП, РНОКПП, адреса]. Ми збираємо ім’я та телефон лише для зв’язку, оформлення й доставки замовлення. Дані зберігаються [строк] у [сервіс, напр. Google Sheets] та передаються тільки залученим для виконання замовлення службам. Ви маєте права, передбачені Законом України «Про захист персональних даних», зокрема на доступ, виправлення та видалення даних: [email].</p>
+</details>
+
+<details id="offer">
+<summary>Публічна оферта</summary>
+<p>Продавець: [ПІБ ФОП, РНОКПП, адреса, телефон, email] пропонує придбати SUITU ST-6659 Plus за ціною, вказаною на сайті на момент замовлення. Договір укладається після підтвердження замовлення покупцем. Вартість доставки повідомляється під час підтвердження. Гарантія: [умови або «не надається продавцем»]. Обмін і повернення товару здійснюються у порядку та строки, визначені Законом України «Про захист прав споживачів», зокрема протягом 14 днів за дотримання встановлених законом умов. Права покупця щодо товару з недоліками зберігаються.</p>
+</details>
+</div>
+</footer>
+
+<a class="btn bar" href="#order">Замовити</a>
+
+<script>
+const PRICE = 1499;
+
+const $ = selector => document.querySelector(selector);
+
+const form = $('#form');
+const msg = $('#msg');
+const button = form.querySelector('button');
+const orderFrame = $('#order_frame');
+
 $('#price').textContent = PRICE.toLocaleString('uk-UA');
 
-const form = $('#form'), msg = $('#msg'), button = form.querySelector('button');
-const say = (text, color) => { msg.textContent = text; msg.style.color = color; };
+let orderTimer = null;
+let waitingForResponse = false;
 
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  if (form.site.value) return;
-  const name = form.elements['name'].value.trim();
-  let phone = form.phone.value.replace(/[\s()\-]/g, '');
-  if (name.length < 2) return say('Вкажіть ім’я (щонайменше 2 літери).', '#b00020');
-  if (!/^(\+?380|0)[3-9]\d{8}$/.test(phone)) return say('Перевірте номер. Приклад: +380671234567', '#b00020');
-  phone = '+380' + phone.slice(-9);
-  if (!ENDPOINT) return say('Онлайн-приймання заявок ще не підключене, тому заявку НЕ відправлено. Зв’яжіться з нами за контактами внизу сторінки.', '#a34700');
-  button.disabled = true;
-  say('Відправляємо…', '#23262b');
- try {
-  await fetch(ENDPOINT, {
-    method: 'POST',
-    mode: 'no-cors',
-    body: JSON.stringify({ name, phone, price: PRICE })
-  });
-
-  form.reset();
-  say('Запит відправлено! Очікуйте дзвінка.', '#127a36');
-
-} catch (error) {
-  console.error(error);
-  say('Не вдалося відправити заявку. Спробуйте ще раз.', '#b00020');
+function say(text, color) {
+  msg.textContent = text;
+  msg.style.color = color;
 }
+
+// Отримання відповіді від Google Apps Script
+window.addEventListener('message', function(event) {
+
+  // Приймаємо повідомлення тільки від нашого iframe
+  if (event.source !== orderFrame.contentWindow) return;
+
+  let data = event.data;
+
+  try {
+    if (typeof data === 'string') data = JSON.parse(data);
+    if (typeof data === 'string') data = JSON.parse(data);
+  } catch (error) {
+    return;
+  }
+
+  if (!data || data.type !== 'suitust6659') return;
+
+  clearTimeout(orderTimer);
+  waitingForResponse = false;
+
+  if (data.ok === true) {
+    form.reset();
+    say('Дякуємо! Замовлення прийнято. Ми зв’яжемося з вами.', '#127a36');
+  } else {
+    say('Не вдалося зберегти замовлення: ' + (data.message || 'спробуйте пізніше'), '#b00020');
+  }
+
   button.disabled = false;
 });
 
-document.querySelectorAll('a[href="#privacy"],a[href="#offer"]').forEach(a =>
-  a.addEventListener('click', () => $(a.hash).open = true));
+// Відправлення замовлення
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
 
+  if (waitingForResponse) return;
+
+  if (form.elements['site'].value) return;
+
+  const name = form.elements['name'].value.trim();
+
+  let phone = form.elements['phone'].value.replace(/[\s()\-]/g, '');
+
+  if (name.length < 2) {
+    say('Вкажіть ім’я (щонайменше 2 літери).', '#b00020');
+    return;
+  }
+
+  if (!/^(\+?380|0)[3-9]\d{8}$/.test(phone)) {
+    say('Перевірте номер. Приклад: +380671234567', '#b00020');
+    return;
+  }
+
+  // Приводимо номер до формату +380XXXXXXXXX
+  phone = '+380' + phone.slice(-9);
+
+  form.elements['phone'].value = phone;
+  form.elements['price'].value = PRICE;
+
+  if (!form.action.includes('/exec')) {
+    say('Не підключено адресу Google Apps Script.', '#b00020');
+    return;
+  }
+
+  waitingForResponse = true;
+  button.disabled = true;
+
+  say('Відправляємо замовлення…', '#23262b');
+
+  // Якщо сервер не відповість, не показуємо неправдивий успіх
+  orderTimer = setTimeout(function() {
+    waitingForResponse = false;
+    button.disabled = false;
+
+    say('Не отримали підтвердження від сервера. Перевірте таблицю перед повторною заявкою.', '#b00020');
+  }, 20000);
+
+  // Відправляємо форму в прихований iframe
+  HTMLFormElement.prototype.submit.call(form);
+});
+
+// Відкриття юридичних розділів
+document.querySelectorAll('a[href="#privacy"],a[href="#offer"]').forEach(a =>
+  a.addEventListener('click', () => {
+    const target = $(a.hash);
+    if (target) target.open = true;
+  })
+);
+
+// Анімація блоків при прокручуванні
 if ('IntersectionObserver' in window) {
   document.documentElement.classList.add('js');
-  const io = new IntersectionObserver(list => list.forEach(x => x.isIntersecting && x.target.classList.add('on')));
+
+  const io = new IntersectionObserver(list =>
+    list.forEach(x => {
+      if (x.isIntersecting) x.target.classList.add('on');
+    })
+  );
+
   document.querySelectorAll('.fade').forEach(el => io.observe(el));
 }
 </script>
+
 </body>
 </html>
