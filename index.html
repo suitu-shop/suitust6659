@@ -181,23 +181,16 @@ novalidate>
 <p id="msg" role="status" aria-live="polite"></p>
 
 <small>
-Надсилаючи форму, ви погоджуєтеся з
-<a href="#privacy">політикою конфіденційності</a>
-та <a href="#offer">офертою</a>.
+Надсилаючи заявку, ви погоджуєтеся на використання контактних даних для зв’язку щодо замовлення.
 </small>
 </form>
 </div>
 </section>
 
-<section>
-<div class="w">
+<section class="gray">
+<div class="w" style="text-align:center">
 <h2>Відгуки покупців</h2>
-<p class="lead">Демонстраційний блок: тут з’являться справжні відгуки та фото покупців.</p>
-<div class="cards">
-<div class="card">📷 Місце для фото та відгуку</div>
-<div class="card">📷 Місце для фото та відгуку</div>
-<div class="card">📷 Місце для фото та відгуку</div>
-</div>
+<p class="lead">Ми тільки починаємо! Незабаром тут з’являться перші відгуки наших покупців.</p>
 </div>
 </section>
 
@@ -218,21 +211,15 @@ novalidate>
 <footer>
 <div class="w">
 <h3>Контакти</h3>
-<p>Телефон: +380 97 817 39 40 <br>Email: danik2010shelepenko@gmail.com <br>Графік: пон-нед та 10:00-22:00 </p>
+<p>
+Телефон: <a href="tel:+380978173940">+380 97 817 39 40</a><br>
+Email: <a href="mailto:danik2010shelepenko@gmail.com">danik2010shelepenko@gmail.com</a><br>
+Графік: понеділок – неділя, 10:00–22:00
+</p>
 
 <details>
 <summary>Доставка та оплата</summary>
 <p>Доставка по Україні: [перевізник, строки, вартість]. Оплата: [накладений платіж / оплата на рахунок]. Умови підтверджуються до відправлення.</p>
-</details>
-
-<details id="privacy">
-<summary>Політика конфіденційності</summary>
-<p>Володілець персональних даних: [ПІБ ФОП, РНОКПП, адреса]. Ми збираємо ім’я та телефон лише для зв’язку, оформлення й доставки замовлення. Дані зберігаються [строк] у [сервіс, напр. Google Sheets] та передаються тільки залученим для виконання замовлення службам. Ви маєте права, передбачені Законом України «Про захист персональних даних», зокрема на доступ, виправлення та видалення даних: [email].</p>
-</details>
-
-<details id="offer">
-<summary>Публічна оферта</summary>
-<p>Продавець: [ПІБ ФОП, РНОКПП, адреса, телефон, email] пропонує придбати SUITU ST-6659 Plus за ціною, вказаною на сайті на момент замовлення. Договір укладається після підтвердження замовлення покупцем. Вартість доставки повідомляється під час підтвердження. Гарантія: [умови або «не надається продавцем»]. Обмін і повернення товару здійснюються у порядку та строки, визначені Законом України «Про захист прав споживачів», зокрема протягом 14 днів за дотримання встановлених законом умов. Права покупця щодо товару з недоліками зберігаються.</p>
 </details>
 </div>
 </footer>
@@ -299,7 +286,6 @@ function finishOrder(data) {
   }
 }
 
-// Ця функція викликається відповіддю Google Apps Script
 window.suituStatusCallback = function(data) {
   finishOrder(data);
 };
@@ -331,7 +317,6 @@ function checkOrderStatus() {
   document.body.appendChild(script);
 }
 
-// Відправлення замовлення
 form.addEventListener('submit', function(e) {
   e.preventDefault();
 
@@ -380,19 +365,10 @@ form.addEventListener('submit', function(e) {
     say('Не отримали підтвердження. Перевірте таблицю перед повторною заявкою.', '#b00020');
   }, 45000);
 
-  // Починаємо перевіряти статус після відправлення форми
   HTMLFormElement.prototype.submit.call(form);
 
   pollTimer = setTimeout(checkOrderStatus, 1500);
 });
-
-// Відкриття юридичних розділів
-document.querySelectorAll('a[href="#privacy"],a[href="#offer"]').forEach(a =>
-  a.addEventListener('click', () => {
-    const target = $(a.hash);
-    if (target) target.open = true;
-  })
-);
 
 // Анімація блоків при прокручуванні
 if ('IntersectionObserver' in window) {
