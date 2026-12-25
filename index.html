@@ -147,17 +147,20 @@ form.addEventListener('submit', async e => {
   if (!ENDPOINT) return say('Онлайн-приймання заявок ще не підключене, тому заявку НЕ відправлено. Зв’яжіться з нами за контактами внизу сторінки.', '#a34700');
   button.disabled = true;
   say('Відправляємо…', '#23262b');
-  try {
-    const res = await fetch(ENDPOINT, {
-  method: 'POST',
-  body: JSON.stringify({ name, phone, price: PRICE })
-});
-    if (!(await res.json()).ok) throw new Error();
-    form.reset();
-    say('Дякуємо! Заявку прийнято, ми зв’яжемося з вами.', '#127a36');
-  } catch {
-    say('Не вдалося підтвердити відправлення. Зателефонуйте нам або спробуйте пізніше.', '#b00020');
-  }
+ try {
+  await fetch(ENDPOINT, {
+    method: 'POST',
+    mode: 'no-cors',
+    body: JSON.stringify({ name, phone, price: PRICE })
+  });
+
+  form.reset();
+  say('Запит відправлено! Очікуйте дзвінка.', '#127a36');
+
+} catch (error) {
+  console.error(error);
+  say('Не вдалося відправити заявку. Спробуйте ще раз.', '#b00020');
+}
   button.disabled = false;
 });
 
