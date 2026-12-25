@@ -157,7 +157,7 @@ title="Відправлення замовлення">
 <form
 id="form"
 method="POST"
-action="https://script.google.com/macros/s/AKfycbzMtjYhyv6-B7JFRsizkcm-ULDwkvqSpiC8J9m3R7_Rx-TwdiTzDsSAhcHEMt9AuWw/exec"
+action="https://script.google.com/macros/s/AKfycbwK1q22JRwJjFob6A7U7UBEOUJ6_38-ZnT4wKsQ-LL3FNNnVU_zoJGsIzMFRxdF9H69/exec"
 target="order_frame"
 novalidate>
 
@@ -172,6 +172,8 @@ novalidate>
 </label>
 
 <input type="hidden" name="price" value="1499">
+<input type="hidden" name="orderId" id="orderId">
+
 <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
 
 <button class="btn" type="submit">ОФОРМИТИ ЗАМОВЛЕННЯ</button>
@@ -239,39 +241,55 @@ novalidate>
 
 <script>
 const PRICE = 1499;
-
 const $ = selector => document.querySelector(selector);
 
 const form = $('#form');
 const msg = $('#msg');
 const button = form.querySelector('button');
+const orderIdInput = $('#orderId');
 
 $('#price').textContent = PRICE.toLocaleString('uk-UA');
 
-let orderTimer = null;
 let waitingForResponse = false;
+let orderTimer = null;
+let pollTimer = null;
+let statusScript = null;
+let currentOrderId = '';
 
 function say(text, color) {
   msg.textContent = text;
   msg.style.color = color;
 }
 
-// Отримання відповіді від Google Apps Script
-window.addEventListener('message', function(event) {
-  let data = event.data;
+function createOrderId() {
+  return Date.now().toString(36) + '_' +
+    Math.random().toString(36).slice(2, 14);
+}
 
-  try {
-    if (typeof data === 'string') data = JSON.parse(data);
-    if (typeof data === 'string') data = JSON.parse(data);
-  } catch (error) {
+function removeStatusScript() {
+  if (statusScript) {
+    statusScript.remove();
+    statusScript = null;
+  }
+}
+
+function stopChecking() {
+  clearTimeout(orderTimer);
+  clearTimeout(pollTimer);
+  removeStatusScript();
+}
+
+function finishOrder(data) {
+  if (!waitingForResponse || !data || data.id !== currentOrderId) return;
+
+  if (data.pending) {
+    pollTimer = setTimeout(checkOrderStatus, 1500);
     return;
   }
 
-  if (!data || data.type !== 'suitust6659') return;
-  if (!waitingForResponse) return;
-
-  clearTimeout(orderTimer);
+  stopChecking();
   waitingForResponse = false;
+  button.disabled = false;
 
   if (data.ok === true) {
     form.reset();
@@ -279,15 +297,46 @@ window.addEventListener('message', function(event) {
   } else {
     say('Не вдалося зберегти замовлення: ' + (data.message || 'спробуйте пізніше'), '#b00020');
   }
+}
 
-  button.disabled = false;
-});
+// Ця функція викликається відповіддю Google Apps Script
+window.suituStatusCallback = function(data) {
+  finishOrder(data);
+};
+
+function checkOrderStatus() {
+  if (!waitingForResponse || !currentOrderId) return;
+
+  removeStatusScript();
+
+  const script = document.createElement('script');
+
+  const url = new URL(form.action);
+  url.searchParams.set('action', 'status');
+  url.searchParams.set('id', currentOrderId);
+  url.searchParams.set('callback', 'suituStatusCallback');
+  url.searchParams.set('_', Date.now().toString());
+
+  script.src = url.toString();
+
+  script.onerror = function() {
+    removeStatusScript();
+
+    if (waitingForResponse) {
+      pollTimer = setTimeout(checkOrderStatus, 2000);
+    }
+  };
+
+  statusScript = script;
+  document.body.appendChild(script);
+}
 
 // Відправлення замовлення
 form.addEventListener('submit', function(e) {
   e.preventDefault();
 
   if (waitingForResponse) return;
+
   if (form.elements['site'].value) return;
 
   const name = form.elements['name'].value.trim();
@@ -313,19 +362,28 @@ form.addEventListener('submit', function(e) {
     return;
   }
 
+  currentOrderId = createOrderId();
+  orderIdInput.value = currentOrderId;
+
   waitingForResponse = true;
   button.disabled = true;
 
   say('Відправляємо замовлення…', '#23262b');
 
   orderTimer = setTimeout(function() {
+    if (!waitingForResponse) return;
+
+    stopChecking();
     waitingForResponse = false;
     button.disabled = false;
 
-    say('Не отримали підтвердження від сервера. Перевірте таблицю перед повторною заявкою.', '#b00020');
-  }, 20000);
+    say('Не отримали підтвердження. Перевірте таблицю перед повторною заявкою.', '#b00020');
+  }, 45000);
 
+  // Починаємо перевіряти статус після відправлення форми
   HTMLFormElement.prototype.submit.call(form);
+
+  pollTimer = setTimeout(checkOrderStatus, 1500);
 });
 
 // Відкриття юридичних розділів
